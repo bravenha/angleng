@@ -1,14 +1,12 @@
--- ============================================================================
--- 4 Years of Us — Complete Relational Schema, RLS, Storage Buckets & Defaults
--- ============================================================================
-
+-- Enable required extensions in extensions schema
 CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
 
--- Private schema for internal RBAC & security helpers
+-- Private schema for internal RBAC & security helpers (never exposed via PostgREST)
 CREATE SCHEMA IF NOT EXISTS private;
 REVOKE ALL ON SCHEMA private FROM PUBLIC;
 GRANT USAGE ON SCHEMA private TO authenticated;
 
+-- Admin allowlist table
 CREATE TABLE IF NOT EXISTS private.admin_users (
   email TEXT PRIMARY KEY,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -16,16 +14,12 @@ CREATE TABLE IF NOT EXISTS private.admin_users (
 
 ALTER TABLE private.admin_users ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS "deny_all_admin_users" ON private.admin_users;
-CREATE POLICY "deny_all_admin_users"
-  ON private.admin_users FOR ALL TO anon, authenticated
-  USING (false)
-  WITH CHECK (false);
-
+-- Seed authorized admin email
 INSERT INTO private.admin_users (email)
 VALUES ('bravenhandoko45@gmail.com')
 ON CONFLICT (email) DO NOTHING;
 
+-- Helper function: checks whether current authenticated user is an authorized admin
 CREATE OR REPLACE FUNCTION private.is_admin()
 RETURNS BOOLEAN
 LANGUAGE sql
@@ -46,6 +40,7 @@ $$;
 REVOKE ALL ON FUNCTION private.is_admin() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION private.is_admin() TO authenticated;
 
+-- Updated_at trigger helper
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -176,7 +171,6 @@ CREATE TABLE IF NOT EXISTS public.music_tracks (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Indexes
 CREATE INDEX IF NOT EXISTS idx_chapters_published_order ON public.chapters (is_published, sort_order);
 CREATE INDEX IF NOT EXISTS idx_memories_chapter_id ON public.memories (chapter_id);
 CREATE INDEX IF NOT EXISTS idx_memories_cover_media_id ON public.memories (cover_media_id);
@@ -190,15 +184,19 @@ CREATE INDEX IF NOT EXISTS idx_media_taken_at ON public.media (taken_at);
 CREATE INDEX IF NOT EXISTS idx_love_letters_published_order ON public.love_letters (is_published, sort_order);
 CREATE INDEX IF NOT EXISTS idx_music_tracks_active_order ON public.music_tracks (is_active, sort_order);
 
--- Triggers
+DROP TRIGGER IF EXISTS trg_site_settings_updated_at ON public.site_settings;
 CREATE TRIGGER trg_site_settings_updated_at BEFORE UPDATE ON public.site_settings FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_chapters_updated_at ON public.chapters;
 CREATE TRIGGER trg_chapters_updated_at BEFORE UPDATE ON public.chapters FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_memories_updated_at ON public.memories;
 CREATE TRIGGER trg_memories_updated_at BEFORE UPDATE ON public.memories FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_media_updated_at ON public.media;
 CREATE TRIGGER trg_media_updated_at BEFORE UPDATE ON public.media FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_love_letters_updated_at ON public.love_letters;
 CREATE TRIGGER trg_love_letters_updated_at BEFORE UPDATE ON public.love_letters FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_music_tracks_updated_at ON public.music_tracks;
 CREATE TRIGGER trg_music_tracks_updated_at BEFORE UPDATE ON public.music_tracks FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- Enable RLS
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.chapters ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.memory_categories ENABLE ROW LEVEL SECURITY;
@@ -210,7 +208,6 @@ ALTER TABLE public.music_tracks ENABLE ROW LEVEL SECURITY;
 GRANT SELECT ON public.site_settings, public.chapters, public.memory_categories, public.memories, public.media, public.love_letters, public.music_tracks TO anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.site_settings, public.chapters, public.memory_categories, public.memories, public.media, public.love_letters, public.music_tracks TO authenticated;
 
--- RLS Policies
 CREATE POLICY "anon_select_public_site_settings" ON public.site_settings FOR SELECT TO anon USING (is_public = true);
 CREATE POLICY "authenticated_select_site_settings" ON public.site_settings FOR SELECT TO authenticated USING ((SELECT private.is_admin()) OR is_public = true);
 CREATE POLICY "admin_insert_site_settings" ON public.site_settings FOR INSERT TO authenticated WITH CHECK ((SELECT private.is_admin()));
@@ -252,82 +249,3 @@ CREATE POLICY "authenticated_select_music_tracks" ON public.music_tracks FOR SEL
 CREATE POLICY "admin_insert_music_tracks" ON public.music_tracks FOR INSERT TO authenticated WITH CHECK ((SELECT private.is_admin()));
 CREATE POLICY "admin_update_music_tracks" ON public.music_tracks FOR UPDATE TO authenticated USING ((SELECT private.is_admin())) WITH CHECK ((SELECT private.is_admin()));
 CREATE POLICY "admin_delete_music_tracks" ON public.music_tracks FOR DELETE TO authenticated USING ((SELECT private.is_admin()));
-
--- RPCs (SECURITY INVOKER in public, SECURITY DEFINER restricted to service_role in private)
-CREATE OR REPLACE FUNCTION public.check_is_admin()
-RETURNS BOOLEAN LANGUAGE sql STABLE SECURITY INVOKER SET search_path = ''
-AS $$ SELECT private.is_admin(); $$;
-REVOKE ALL ON FUNCTION public.check_is_admin() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.check_is_admin() TO authenticated;
-
-CREATE OR REPLACE FUNCTION public.set_visitor_gate_password(new_password TEXT)
-RETURNS BOOLEAN LANGUAGE plpgsql SECURITY INVOKER SET search_path = ''
-AS $$
-BEGIN
-  IF NOT private.is_admin() THEN
-    RAISE EXCEPTION 'Forbidden: admin access required';
-  END IF;
-  IF new_password IS NULL OR length(trim(new_password)) = 0 THEN
-    DELETE FROM public.site_settings WHERE key = 'visitor_gate_password_hash';
-    RETURN true;
-  END IF;
-  INSERT INTO public.site_settings (key, value, is_public)
-  VALUES ('visitor_gate_password_hash', jsonb_build_object('hash', extensions.crypt(new_password, extensions.gen_salt('bf', 10)), 'updated_at', now()), false)
-  ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, is_public = false, updated_at = now();
-  RETURN true;
-END;
-$$;
-REVOKE ALL ON FUNCTION public.set_visitor_gate_password(TEXT) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.set_visitor_gate_password(TEXT) TO authenticated;
-
-CREATE OR REPLACE FUNCTION private.verify_visitor_gate_password(candidate TEXT)
-RETURNS BOOLEAN LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = ''
-AS $$
-DECLARE stored_hash TEXT;
-BEGIN
-  IF candidate IS NULL OR length(candidate) = 0 THEN RETURN false; END IF;
-  SELECT value ->> 'hash' INTO stored_hash FROM public.site_settings WHERE key = 'visitor_gate_password_hash' LIMIT 1;
-  IF stored_hash IS NULL OR length(stored_hash) = 0 THEN RETURN false; END IF;
-  RETURN extensions.crypt(candidate, stored_hash) = stored_hash;
-END;
-$$;
-REVOKE ALL ON FUNCTION private.verify_visitor_gate_password(TEXT) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION private.verify_visitor_gate_password(TEXT) TO service_role;
-
--- Storage Buckets (private with MIME & size restrictions)
-INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-VALUES
-  ('memories-images', 'memories-images', false, 20971520, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/avif']),
-  ('memories-videos', 'memories-videos', false, 52428800, ARRAY['video/mp4', 'video/webm', 'video/quicktime', 'image/jpeg', 'image/png', 'image/webp']),
-  ('website-assets', 'website-assets', false, 52428800, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/avif', 'video/mp4', 'video/webm', 'video/quicktime']),
-  ('background-music', 'background-music', false, 31457280, ARRAY['audio/mpeg', 'audio/mp3', 'audio/mp4', 'audio/wav', 'audio/ogg', 'audio/webm', 'audio/aac', 'audio/x-m4a'])
-ON CONFLICT (id) DO UPDATE SET public = EXCLUDED.public, file_size_limit = EXCLUDED.file_size_limit, allowed_mime_types = EXCLUDED.allowed_mime_types;
-
-CREATE POLICY "public_signed_url_storage_select" ON storage.objects FOR SELECT TO anon USING (
-  bucket_id IN ('memories-images', 'memories-videos', 'website-assets', 'background-music')
-  AND (
-    bucket_id = 'website-assets'
-    OR (bucket_id = 'background-music' AND EXISTS (SELECT 1 FROM public.music_tracks mt WHERE mt.file_path = name AND mt.is_active = true))
-    OR (bucket_id IN ('memories-images', 'memories-videos') AND (
-      EXISTS (SELECT 1 FROM public.media m WHERE (m.file_path = name OR m.thumbnail_path = name) AND m.is_published = true AND (m.chapter_id IS NULL OR EXISTS (SELECT 1 FROM public.chapters c WHERE c.id = m.chapter_id AND c.is_published = true)) AND (m.memory_id IS NULL OR EXISTS (SELECT 1 FROM public.memories mem WHERE mem.id = m.memory_id AND mem.is_published = true)))
-      OR EXISTS (SELECT 1 FROM public.chapters c WHERE c.cover_image = name AND c.is_published = true)
-    ))
-  )
-);
-
-CREATE POLICY "authenticated_storage_select" ON storage.objects FOR SELECT TO authenticated USING (
-  bucket_id IN ('memories-images', 'memories-videos', 'website-assets', 'background-music')
-  AND (
-    (SELECT private.is_admin())
-    OR bucket_id = 'website-assets'
-    OR (bucket_id = 'background-music' AND EXISTS (SELECT 1 FROM public.music_tracks mt WHERE mt.file_path = name AND mt.is_active = true))
-    OR (bucket_id IN ('memories-images', 'memories-videos') AND (
-      EXISTS (SELECT 1 FROM public.media m WHERE (m.file_path = name OR m.thumbnail_path = name) AND m.is_published = true AND (m.chapter_id IS NULL OR EXISTS (SELECT 1 FROM public.chapters c WHERE c.id = m.chapter_id AND c.is_published = true)) AND (m.memory_id IS NULL OR EXISTS (SELECT 1 FROM public.memories mem WHERE mem.id = m.memory_id AND mem.is_published = true)))
-      OR EXISTS (SELECT 1 FROM public.chapters c WHERE c.cover_image = name AND c.is_published = true)
-    ))
-  )
-);
-
-CREATE POLICY "admin_storage_insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id IN ('memories-images', 'memories-videos', 'website-assets', 'background-music') AND (SELECT private.is_admin()));
-CREATE POLICY "admin_storage_update" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id IN ('memories-images', 'memories-videos', 'website-assets', 'background-music') AND (SELECT private.is_admin())) WITH CHECK (bucket_id IN ('memories-images', 'memories-videos', 'website-assets', 'background-music') AND (SELECT private.is_admin()));
-CREATE POLICY "admin_storage_delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id IN ('memories-images', 'memories-videos', 'website-assets', 'background-music') AND (SELECT private.is_admin()));
