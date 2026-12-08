@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F8F5F0;
+  --color-beige: #E9E0D5;
+  --color-rose: #C99B9B;
+  --color-burgundy: #542E36;
+  --color-burgundy-dark: #3D1F26;
+  --color-charcoal: #292626;
+  --color-muted: #6E6562;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+:root {
+  --bg-cream: #F8F5F0;
+  --bg-beige: #E9E0D5;
+  --accent-rose: #C99B9B;
+  --accent-burgundy: #542E36;
+  --ink-charcoal: #292626;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F8F5F0;
+  color: #292626;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F8F5F0;
+  color: #292626;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(201, 155, 155, 0.35);
+  color: #542E36;
+}
+
+/* Subtle paper grain overlay */
+.paper-surface {
+  background-color: #FBF8F3;
+  background-image:
+    radial-gradient(rgba(84, 46, 54, 0.03) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(233, 224, 213, 0.28) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Subtle editorial divider */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(84, 46, 54, 0.22) 20%,
+    rgba(201, 155, 155, 0.5) 50%,
+    rgba(84, 46, 54, 0.22) 80%,
+    transparent 100%
+  );
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F5F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5C7BC;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C99B9B;
+}
+
+/* Cinematic subtle slow zoom */
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-ken-burns {
+  animation: slowKenBurns 22s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+}
