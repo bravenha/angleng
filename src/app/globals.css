@@ -9,12 +9,15 @@
   --color-charcoal: #292626;
   --color-muted: #6E6562;
 
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
 }
 
 :root {
+  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-caveat: "Caveat", cursive;
   --bg-cream: #F8F5F0;
   --bg-beige: #E9E0D5;
   --accent-rose: #C99B9B;
