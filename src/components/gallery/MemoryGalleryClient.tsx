@@ -7,12 +7,15 @@ import {
   Film,
   Grid2X2,
   LayoutGrid,
+  MapPin,
   Play,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import type { Chapter, MediaItem, MemoryCategory } from "@/types/database";
 import { cn, formatShortDate } from "@/lib/utils";
+import { ImageReveal } from "@/components/animations/ImageReveal";
+import { ParallaxImage } from "@/components/animations/ParallaxImage";
+import { CINEMATIC_EASE } from "@/components/animations/SectionReveal";
 import { LightboxModal } from "./LightboxModal";
 
 interface MemoryGalleryClientProps {
@@ -21,12 +24,58 @@ interface MemoryGalleryClientProps {
   categories: MemoryCategory[];
 }
 
+interface EditorialSlot {
+  wrapperClass: string;
+  aspectClass: string;
+  useParallax: boolean;
+  matOffset: string;
+}
+
+const EDITORIAL_SLOTS: EditorialSlot[] = [
+  {
+    wrapperClass: "md:col-span-7",
+    aspectClass: "aspect-[16/10]",
+    useParallax: true,
+    matOffset: "-translate-x-2.5 translate-y-2.5",
+  },
+  {
+    wrapperClass: "md:col-span-5 md:mt-14",
+    aspectClass: "aspect-[4/5]",
+    useParallax: false,
+    matOffset: "translate-x-2.5 translate-y-2.5",
+  },
+  {
+    wrapperClass: "md:col-span-4",
+    aspectClass: "aspect-[3/4]",
+    useParallax: false,
+    matOffset: "-translate-x-2 translate-y-2",
+  },
+  {
+    wrapperClass: "md:col-span-4 md:mt-10",
+    aspectClass: "aspect-square",
+    useParallax: true,
+    matOffset: "translate-x-2 translate-y-2",
+  },
+  {
+    wrapperClass: "md:col-span-4 md:mt-3",
+    aspectClass: "aspect-[3/4]",
+    useParallax: false,
+    matOffset: "-translate-x-2 translate-y-2",
+  },
+  {
+    wrapperClass: "md:col-span-10 md:col-start-2 md:my-4",
+    aspectClass: "aspect-[16/9]",
+    useParallax: true,
+    matOffset: "translate-x-3 translate-y-3",
+  },
+];
+
 export function MemoryGalleryClient({
   media,
   chapters,
   categories,
 }: MemoryGalleryClientProps) {
-  const [layout, setLayout] = useState<"masonry" | "grid">("masonry");
+  const [layout, setLayout] = useState<"editorial" | "masonry">("editorial");
   const [typeFilter, setTypeFilter] = useState<"all" | "image" | "video">("all");
   const [chapterFilter, setChapterFilter] = useState<string>("all");
   const [yearFilter, setYearFilter] = useState<string>("all");
@@ -87,20 +136,21 @@ export function MemoryGalleryClient({
 
   return (
     <div>
-      {/* Filter & Layout Toolbar */}
-      <div className="rounded-2xl border border-[#542E36]/10 bg-[#FBF8F3] p-4 shadow-sm sm:p-5">
+      {/* Minimalist Architectural Editorial Filter Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.25, ease: CINEMATIC_EASE }}
+        className="border-y border-[#542E36]/14 bg-[#FBF8F3]/70 px-4 py-4 backdrop-blur-sm sm:px-6"
+      >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* Media type pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-[#6E6562] uppercase">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#C99B9B]" />
-              Filter
-            </span>
+          {/* Underline Media Type Tabs */}
+          <div className="flex flex-wrap items-center gap-6">
             {(
               [
-                { value: "all", label: "All Moments" },
-                { value: "image", label: "Photos", icon: Camera },
-                { value: "video", label: "Videos", icon: Film },
+                { value: "all", label: "All Frames" },
+                { value: "image", label: "Photographs", icon: Camera },
+                { value: "video", label: "Motion Films", icon: Film },
               ] as const
             ).map((tab) => {
               const active = typeFilter === tab.value;
@@ -110,27 +160,33 @@ export function MemoryGalleryClient({
                   type="button"
                   onClick={() => setTypeFilter(tab.value)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition",
+                    "relative inline-flex items-center gap-1.5 pb-1.5 text-[11px] font-medium tracking-[0.22em] uppercase transition-colors",
                     active
-                      ? "bg-[#542E36] text-[#F8F5F0]"
-                      : "border border-[#542E36]/15 bg-white text-[#292626] hover:border-[#C99B9B]"
+                      ? "text-[#542E36]"
+                      : "text-[#6E6562] hover:text-[#292626]"
                   )}
                 >
-                  {"icon" in tab && <tab.icon className="h-3.5 w-3.5" />}
-                  {tab.label}
+                  {"icon" in tab && <tab.icon className="h-3.5 w-3.5 text-[#C99B9B]" />}
+                  <span>{tab.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="gallery-type-indicator"
+                      className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#542E36]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Selectors + Layout switcher */}
+          {/* Dropdown filters + Editorial / Masonry toggle */}
           <div className="flex flex-wrap items-center gap-2.5">
             {availableYears.length > 0 && (
               <select
                 value={yearFilter}
                 onChange={(e) => setYearFilter(e.target.value)}
                 aria-label="Filter by year"
-                className="rounded-full border border-[#542E36]/15 bg-white px-3.5 py-1.5 text-xs text-[#292626] outline-none focus:border-[#542E36]"
+                className="border border-[#542E36]/15 bg-[#F8F5F0]/90 px-3 py-1.5 text-[11px] tracking-[0.14em] text-[#292626] uppercase outline-none transition focus:border-[#542E36]"
               >
                 <option value="all">All Years</option>
                 {availableYears.map((y) => (
@@ -146,7 +202,7 @@ export function MemoryGalleryClient({
                 value={chapterFilter}
                 onChange={(e) => setChapterFilter(e.target.value)}
                 aria-label="Filter by chapter"
-                className="max-w-[180px] rounded-full border border-[#542E36]/15 bg-white px-3.5 py-1.5 text-xs text-[#292626] outline-none focus:border-[#542E36]"
+                className="max-w-[185px] border border-[#542E36]/15 bg-[#F8F5F0]/90 px-3 py-1.5 text-[11px] tracking-[0.12em] text-[#292626] uppercase outline-none transition focus:border-[#542E36]"
               >
                 <option value="all">All Chapters</option>
                 {chapters.map((ch) => (
@@ -162,7 +218,7 @@ export function MemoryGalleryClient({
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by category"
-                className="max-w-[180px] rounded-full border border-[#542E36]/15 bg-white px-3.5 py-1.5 text-xs text-[#292626] outline-none focus:border-[#542E36]"
+                className="max-w-[185px] border border-[#542E36]/15 bg-[#F8F5F0]/90 px-3 py-1.5 text-[11px] tracking-[0.12em] text-[#292626] uppercase outline-none transition focus:border-[#542E36]"
               >
                 <option value="all">All Categories</option>
                 {availableCategories.map((cat) => (
@@ -177,19 +233,33 @@ export function MemoryGalleryClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs text-[#542E36] hover:bg-[#E9E0D5]/70"
+                className="inline-flex items-center gap-1 px-2 py-1.5 text-[11px] tracking-[0.16em] text-[#542E36] uppercase transition hover:opacity-70"
               >
                 <X className="h-3.5 w-3.5" />
                 Reset
               </button>
             )}
 
-            <div className="ml-auto flex items-center rounded-full border border-[#542E36]/15 bg-white p-0.5">
+            <div className="ml-auto flex items-center border border-[#542E36]/15 bg-[#F8F5F0]">
+              <button
+                type="button"
+                onClick={() => setLayout("editorial")}
+                className={cn(
+                  "p-2 transition",
+                  layout === "editorial"
+                    ? "bg-[#542E36] text-[#F8F5F0]"
+                    : "text-[#6E6562] hover:text-[#292626]"
+                )}
+                title="Asymmetric Editorial Portfolio"
+                aria-label="Editorial layout"
+              >
+                <Grid2X2 className="h-3.5 w-3.5" />
+              </button>
               <button
                 type="button"
                 onClick={() => setLayout("masonry")}
                 className={cn(
-                  "rounded-full p-1.5 transition",
+                  "p-2 transition",
                   layout === "masonry"
                     ? "bg-[#542E36] text-[#F8F5F0]"
                     : "text-[#6E6562] hover:text-[#292626]"
@@ -199,179 +269,266 @@ export function MemoryGalleryClient({
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
               </button>
-              <button
-                type="button"
-                onClick={() => setLayout("grid")}
-                className={cn(
-                  "rounded-full p-1.5 transition",
-                  layout === "grid"
-                    ? "bg-[#542E36] text-[#F8F5F0]"
-                    : "text-[#6E6562] hover:text-[#292626]"
-                )}
-                title="Editorial Grid"
-                aria-label="Grid layout"
-              >
-                <Grid2X2 className="h-3.5 w-3.5" />
-              </button>
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Empty state */}
+      {/* Subtle Archive Index Readout */}
+      {filtered.length > 0 && (
+        <div className="mt-6 flex items-center justify-between text-[11px] tracking-[0.22em] text-[#6E6562] uppercase">
+          <span>
+            Showing {filtered.length}{" "}
+            {filtered.length === 1 ? "Frame" : "Frames"}
+          </span>
+          <span className="hidden sm:inline">
+            Select any frame to view fullscreen
+          </span>
+        </div>
+      )}
+
+      {/* Empty State */}
       {filtered.length === 0 ? (
-        <div className="mt-14 rounded-3xl border border-dashed border-[#542E36]/20 bg-[#FBF8F3] px-6 py-20 text-center">
-          <Camera className="mx-auto h-8 w-8 text-[#C99B9B]" />
-          <h3 className="mt-4 font-serif text-2xl text-[#292626]">
+        <div className="paper-surface relative mt-14 border border-[#542E36]/14 px-8 py-24 text-center">
+          <div className="pointer-events-none absolute inset-3 border border-[#C99B9B]/25" />
+          <Camera className="relative mx-auto h-7 w-7 text-[#C99B9B]" />
+          <h3 className="relative mt-5 font-serif text-3xl font-light text-[#292626]">
             {media.length === 0
-              ? "Your Scrapbook Awaits Its First Memories"
-              : "No Moments Match This Filter"}
+              ? "The Archive Awaits Its First Frames"
+              : "No Frames Match This Selection"}
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#6E6562]">
+          <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#6E6562]">
             {media.length === 0
-              ? "Upload photos and videos from the Admin Dashboard and they will appear here automatically."
-              : "Try clearing one of your filters to explore all saved moments."}
+              ? "Upload photographs and videos in the Admin Dashboard and they will compose themselves into this editorial album automatically."
+              : "Clear one of your active filters to return to the complete collection."}
           </p>
           {hasActiveFilter && (
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 rounded-full bg-[#542E36] px-5 py-2 text-xs font-medium tracking-[0.2em] text-[#F8F5F0] uppercase"
+              className="relative mt-7 border-b border-[#542E36] pb-1 text-xs font-medium tracking-[0.24em] text-[#542E36] uppercase transition hover:opacity-70"
             >
-              Show All Moments
+              Show Complete Archive
             </button>
           )}
         </div>
-      ) : layout === "masonry" ? (
-        <div className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
-          {filtered.map((item, idx) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.55 }}
-              onClick={() => setActiveIndex(idx)}
-              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#542E36]/10 bg-[#E9E0D5]/45 text-left shadow-sm transition-all duration-500 hover:shadow-[0_18px_45px_rgba(84,46,54,0.14)]"
-            >
-              {item.media_type === "video" ? (
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#292626]">
-                  {item.thumbnail_url ? (
-                    <img
-                      src={item.thumbnail_url}
-                      alt={item.caption || item.file_name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : item.signed_url ? (
-                    <video
-                      src={item.signed_url}
-                      muted
-                      playsInline
-                      preload="metadata"
-                      className="h-full w-full object-cover opacity-85"
-                    />
-                  ) : null}
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/35">
-                    <span className="flex h-13 w-13 items-center justify-center rounded-full border border-white/50 bg-[#542E36]/80 text-[#F8F5F0] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                      <Play className="ml-0.5 h-5 w-5" />
-                    </span>
-                  </div>
-                  <span className="absolute top-3 right-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] tracking-wider text-white uppercase backdrop-blur-sm">
-                    Video
-                  </span>
-                </div>
-              ) : (
-                <div className="relative w-full overflow-hidden bg-[#E9E0D5]">
-                  {item.signed_url && (
-                    <img
-                      src={item.signed_url}
-                      alt={item.caption || item.file_name}
-                      loading="lazy"
-                      className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  )}
-                </div>
-              )}
+      ) : layout === "editorial" ? (
+        /* Asymmetric Editorial Portfolio Grid */
+        <div className="mt-10 grid grid-cols-1 items-start gap-x-8 gap-y-14 md:grid-cols-12 md:gap-y-20">
+          {filtered.map((item, idx) => {
+            const slot = EDITORIAL_SLOTS[idx % EDITORIAL_SLOTS.length];
+            const frameNum = String(idx + 1).padStart(2, "0");
+            const staggerDelay = (idx % 3) * 0.08;
 
-              {(item.caption || item.taken_at || item.location) && (
-                <div className="bg-[#FBF8F3] px-4 py-3.5">
-                  {item.caption && (
-                    <p className="font-serif text-lg leading-snug text-[#292626]">
-                      {item.caption}
-                    </p>
+            return (
+              <figure
+                key={item.id}
+                className={cn("group relative", slot.wrapperClass)}
+              >
+                {/* Offset archival linen mat behind frame */}
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute inset-0 hidden border border-[#542E36]/10 bg-[#E9E0D5]/45 transition-transform duration-700 sm:block",
+                    slot.matOffset
                   )}
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#6E6562]">
-                    {item.taken_at && <span>{formatShortDate(item.taken_at)}</span>}
-                    {item.location && <span>&middot; {item.location}</span>}
+                />
+
+                <ImageReveal
+                  delay={staggerDelay}
+                  duration={0.95}
+                  className="editorial-print-shadow relative border border-[#542E36]/14 bg-[#EFE8DF]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className="relative block w-full cursor-pointer text-left focus:outline-none"
+                  >
+                    <div
+                      className={cn(
+                        "relative w-full overflow-hidden bg-[#292626]/10",
+                        slot.aspectClass
+                      )}
+                    >
+                      {item.media_type === "video" ? (
+                        <>
+                          {item.thumbnail_url ? (
+                            <img
+                              src={item.thumbnail_url}
+                              alt={item.caption || item.file_name}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
+                            />
+                          ) : item.signed_url ? (
+                            <video
+                              src={item.signed_url}
+                              muted
+                              playsInline
+                              preload="metadata"
+                              className="h-full w-full object-cover opacity-90"
+                            />
+                          ) : null}
+                          <div className="absolute inset-0 flex items-center justify-center bg-[#241216]/25 transition-colors duration-500 group-hover:bg-[#241216]/40">
+                            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F8F5F0]/55 bg-[#542E36]/80 text-[#F8F5F0] backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+                              <Play className="ml-0.5 h-5 w-5" />
+                            </span>
+                          </div>
+                          <span className="absolute top-3.5 right-3.5 border border-[#F8F5F0]/30 bg-[#292626]/60 px-2.5 py-1 text-[9px] tracking-[0.24em] text-[#F8F5F0] uppercase backdrop-blur-sm">
+                            Film
+                          </span>
+                        </>
+                      ) : item.signed_url ? (
+                        slot.useParallax ? (
+                          <ParallaxImage
+                            src={item.signed_url}
+                            alt={item.caption || item.file_name}
+                            strength={5}
+                            imgClassName="transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
+                          />
+                        ) : (
+                          <img
+                            src={item.signed_url}
+                            alt={item.caption || item.file_name}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
+                          />
+                        )
+                      ) : null}
+
+                      {/* Smooth editorial hover overlay revealing caption & date */}
+                      <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#241115]/80 via-[#241115]/15 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                        <span className="text-[10px] tracking-[0.28em] text-[#C99B9B] uppercase">
+                          No. {frameNum}
+                          {item.taken_at
+                            ? ` · ${formatShortDate(item.taken_at)}`
+                            : ""}
+                        </span>
+                        {item.caption && (
+                          <p className="mt-1.5 font-serif text-xl font-light text-[#F8F5F0] sm:text-2xl">
+                            {item.caption}
+                          </p>
+                        )}
+                        {item.location && (
+                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#E9E0D5]/80">
+                            <MapPin className="h-3 w-3 text-[#C99B9B]" />
+                            {item.location}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                </ImageReveal>
+
+                {/* Quiet editorial print caption strip underneath */}
+                <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-b border-[#542E36]/10 pb-2.5">
+                  <div className="min-w-0">
+                    <p className="truncate font-serif text-lg text-[#292626] sm:text-xl">
+                      {item.caption || item.chapter?.title || `Frame ${frameNum}`}
+                    </p>
+                    {(item.location || item.category) && (
+                      <p className="mt-0.5 truncate text-[11px] text-[#6E6562]">
+                        {[item.location, item.category]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
                   </div>
-                </div>
-              )}
-            </motion.button>
-          ))}
+                  <div className="shrink-0 text-right">
+                    <span className="block font-serif text-xs italic text-[#C99B9B]">
+                      {frameNum}
+                    </span>
+                    {item.taken_at && (
+                      <span className="block text-[10px] tracking-[0.14em] text-[#6E6562] uppercase">
+                        {formatShortDate(item.taken_at)}
+                      </span>
+                    )}
+                  </div>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item, idx) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5 }}
-              onClick={() => setActiveIndex(idx)}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#542E36]/10 bg-[#FBF8F3] text-left shadow-sm transition-all duration-500 hover:shadow-[0_18px_45px_rgba(84,46,54,0.14)]"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#292626]/10">
-                {item.media_type === "video" ? (
-                  <>
-                    {item.thumbnail_url ? (
-                      <img
-                        src={item.thumbnail_url}
-                        alt={item.caption || item.file_name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    ) : item.signed_url ? (
-                      <video
-                        src={item.signed_url}
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : null}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/25">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/50 bg-[#542E36]/80 text-white backdrop-blur-sm">
-                        <Play className="ml-0.5 h-5 w-5" />
+        /* Classic Staggered Archival Masonry Album */
+        <div className="mt-10 columns-1 gap-7 space-y-7 sm:columns-2 lg:columns-3">
+          {filtered.map((item, idx) => {
+            const frameNum = String(idx + 1).padStart(2, "0");
+            return (
+              <figure
+                key={item.id}
+                className="group break-inside-avoid"
+              >
+                <ImageReveal
+                  delay={(idx % 3) * 0.07}
+                  duration={0.85}
+                  className="editorial-print-shadow border border-[#542E36]/14 bg-[#FBF8F3]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className="relative block w-full cursor-pointer text-left"
+                  >
+                    {item.media_type === "video" ? (
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#292626]">
+                        {item.thumbnail_url ? (
+                          <img
+                            src={item.thumbnail_url}
+                            alt={item.caption || item.file_name}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                        ) : item.signed_url ? (
+                          <video
+                            src={item.signed_url}
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="h-full w-full object-cover opacity-85"
+                          />
+                        ) : null}
+                        <div className="absolute inset-0 flex items-center justify-center bg-[#241216]/25 transition group-hover:bg-[#241216]/40">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/50 bg-[#542E36]/80 text-[#F8F5F0] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                            <Play className="ml-0.5 h-5 w-5" />
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative w-full overflow-hidden bg-[#E9E0D5]">
+                        {item.signed_url && (
+                          <img
+                            src={item.signed_url}
+                            alt={item.caption || item.file_name}
+                            loading="lazy"
+                            className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                          />
+                        )}
+                      </div>
+                    )}
+
+                    {/* Subtle bottom hover veil */}
+                    <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-[#241115]/75 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      <span className="text-[10px] tracking-[0.24em] text-[#E9E0D5] uppercase">
+                        View Frame {frameNum} &rarr;
                       </span>
                     </div>
-                  </>
-                ) : (
-                  item.signed_url && (
-                    <img
-                      src={item.signed_url}
-                      alt={item.caption || item.file_name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )
-                )}
-              </div>
+                  </button>
+                </ImageReveal>
 
-              <div className="flex-1 px-4 py-3.5">
-                <p className="line-clamp-2 font-serif text-lg leading-snug text-[#292626]">
-                  {item.caption || item.file_name}
-                </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[#6E6562]">
-                  {item.taken_at && <span>{formatShortDate(item.taken_at)}</span>}
-                  {item.location && <span>&middot; {item.location}</span>}
-                </div>
-              </div>
-            </motion.button>
-          ))}
+                {(item.caption || item.taken_at || item.location) && (
+                  <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 px-0.5">
+                    <p className="font-serif text-base leading-snug text-[#292626]">
+                      {item.caption || item.location}
+                    </p>
+                    {item.taken_at && (
+                      <span className="shrink-0 text-[10px] tracking-[0.14em] text-[#6E6562] uppercase">
+                        {formatShortDate(item.taken_at)}
+                      </span>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
         </div>
       )}
 

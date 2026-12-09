@@ -10,6 +10,7 @@ import {
 import { getChapterBySlug } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 import { PageFade, Reveal } from "@/components/animations/Reveal";
+import { SharedStoryBackground } from "@/components/layout/SharedStoryBackground";
 import { MediaStripGallery } from "@/components/gallery/MediaStripGallery";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,8 @@ export default async function ChapterDetailPage({
   );
 
   return (
-    <PageFade className="pb-24">
+    <SharedStoryBackground variant="journey">
+      <PageFade className="pb-24">
       {/* Chapter Cover Hero */}
       <section className="relative flex min-h-[62vh] items-end overflow-hidden bg-[#3D1F26] pt-32 pb-16 text-[#F8F5F0]">
         <div className="pointer-events-none absolute inset-0">
@@ -278,5 +280,6 @@ export default async function ChapterDetailPage({
         </div>
       </nav>
     </PageFade>
+    </SharedStoryBackground>
   );
 }

@@ -4,6 +4,8 @@ import { ArrowLeft, Calendar, MapPin, BookOpen } from "lucide-react";
 import { getMemoryBySlug } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 import { PageFade, Reveal } from "@/components/animations/Reveal";
+import { ImageReveal } from "@/components/animations/ImageReveal";
+import { SharedStoryBackground } from "@/components/layout/SharedStoryBackground";
 import { MediaStripGallery } from "@/components/gallery/MediaStripGallery";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +25,8 @@ export default async function MemoryDetailPage({
     attachedMedia[0];
 
   return (
-    <PageFade className="mx-auto max-w-5xl px-5 pt-32 pb-24 sm:px-8">
+    <SharedStoryBackground variant="moments">
+      <PageFade className="mx-auto max-w-5xl px-5 pt-32 pb-24 sm:px-8">
       <Link
         href="/memories"
         className="inline-flex items-center gap-2 text-xs tracking-[0.22em] text-[#6E6562] uppercase transition hover:text-[#542E36]"
@@ -69,7 +72,7 @@ export default async function MemoryDetailPage({
 
       {/* Primary Hero Photo or Video */}
       {heroMedia?.signed_url && (
-        <Reveal className="mt-10 overflow-hidden rounded-3xl border border-[#542E36]/10 bg-[#292626] shadow-xl">
+        <ImageReveal className="editorial-print-shadow mt-10 border border-[#542E36]/14 bg-[#292626]">
           {heroMedia.media_type === "video" ? (
             <video
               src={heroMedia.signed_url}
@@ -86,7 +89,7 @@ export default async function MemoryDetailPage({
               className="max-h-[72vh] w-full object-cover"
             />
           )}
-        </Reveal>
+        </ImageReveal>
       )}
 
       {/* Story narrative */}
@@ -115,5 +118,6 @@ export default async function MemoryDetailPage({
         </section>
       )}
     </PageFade>
+    </SharedStoryBackground>
   );
 }

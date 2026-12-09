@@ -10,6 +10,7 @@ import { JourneyTimeline } from "@/components/timeline/JourneyTimeline";
 import { OurNumbers } from "./OurNumbers";
 import { FinalChapter } from "./FinalChapter";
 import { Reveal } from "@/components/animations/Reveal";
+import { SharedStoryBackground } from "@/components/layout/SharedStoryBackground";
 import { LightboxModal } from "@/components/gallery/LightboxModal";
 import { useMusicPlayer } from "@/components/player/MusicPlayer";
 import { formatDate } from "@/lib/utils";
@@ -81,6 +82,7 @@ export function HomeStoryExperience({
           animate={{ opacity: 1 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
+          <SharedStoryBackground variant="story">
           {/* Editorial Story Hero */}
           <section className="relative flex min-h-[76vh] flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
             <Reveal>
@@ -316,6 +318,7 @@ export function HomeStoryExperience({
             config={config}
             onBackToBeginning={handleBackToBeginning}
           />
+          </SharedStoryBackground>
 
           <LightboxModal
             items={featuredMedia}

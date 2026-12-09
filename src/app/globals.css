@@ -60,6 +60,21 @@ body {
   background-size: 24px 24px, 100% 100%;
 }
 
+/* Fine archival film-grain texture (shared across Story, Journey, Gallery, Special Moments) */
+.story-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Soft editorial edge vignette */
+.story-vignette {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    transparent 55%,
+    rgba(84, 46, 54, 0.065) 100%
+  );
+}
+
 /* Subtle editorial divider */
 .editorial-rule {
   height: 1px;
@@ -67,10 +82,23 @@ body {
     90deg,
     transparent 0%,
     rgba(84, 46, 54, 0.22) 20%,
-    rgba(201, 155, 155, 0.5) 50%,
+    rgba(201, 155, 155, 0.55) 50%,
     rgba(84, 46, 54, 0.22) 80%,
     transparent 100%
   );
+}
+
+/* Archival photographic print frame elevation */
+.editorial-print-shadow {
+  box-shadow:
+    0 2px 6px rgba(41, 38, 38, 0.04),
+    0 22px 54px -18px rgba(84, 46, 54, 0.16);
+}
+
+.editorial-print-shadow:hover {
+  box-shadow:
+    0 4px 12px rgba(41, 38, 38, 0.06),
+    0 30px 70px -18px rgba(84, 46, 54, 0.24);
 }
 
 /* Custom slim scrollbar */
