@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getPublishedLoveLetters } from "@/lib/supabase/queries";
 import { LoveLetterExperience } from "@/components/story/LoveLetterExperience";
-import { PageFade } from "@/components/animations/Reveal";
+import { SharedStoryBackground } from "@/components/layout/SharedStoryBackground";
+import { EditorialSectionHeading } from "@/components/layout/EditorialSectionHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -14,20 +15,20 @@ export default async function LetterPage() {
   const letters = await getPublishedLoveLetters();
 
   return (
-    <PageFade className="mx-auto max-w-5xl px-5 pt-32 pb-28 sm:px-8">
-      <div className="mx-auto mb-14 max-w-2xl text-center">
-        <p className="text-[11px] font-medium tracking-[0.32em] text-[#542E36]/75 uppercase">
-          A Letter For You
-        </p>
-        <h1 className="mt-3 font-serif text-4xl font-light text-[#292626] sm:text-6xl">
-          From My Heart to Yours
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#6E6562] sm:text-base">
-          Tap the seal whenever you are ready to unfold the letter.
-        </p>
-      </div>
+    <SharedStoryBackground variant="story">
+      <div className="mx-auto max-w-5xl px-5 pt-36 pb-28 sm:px-8 sm:pt-44">
+        <EditorialSectionHeading
+          sectionNumber="IV"
+          eyebrow="A Letter For You"
+          title="From My Heart"
+          italicAccent="to Yours"
+          subtitle="Tap the wax seal whenever you are ready to unfold the letter."
+          as="h1"
+          className="mb-14"
+        />
 
-      <LoveLetterExperience letters={letters} />
-    </PageFade>
+        <LoveLetterExperience letters={letters} />
+      </div>
+    </SharedStoryBackground>
   );
 }

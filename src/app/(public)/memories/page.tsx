@@ -52,23 +52,23 @@ export default async function MemoriesPage() {
 
         {/* Quiet Editorial Bridge to the Love Letter */}
         <SectionReveal className="mt-24">
-          <div className="editorial-rule mb-12" />
+          <div className="mb-12 h-px bg-gradient-to-r from-transparent via-[#DFB7B7]/40 to-transparent" />
           <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
             <div>
-              <p className="text-[11px] tracking-[0.28em] text-[#C99B9B] uppercase">
+              <p className="text-[11px] tracking-[0.28em] text-[#DFB7B7] uppercase">
                 A Quiet Finale
               </p>
-              <p className="mt-1 font-serif text-2xl font-light text-[#292626] sm:text-3xl">
+              <p className="mt-1 font-serif text-2xl font-light text-[#F8F5F0] sm:text-3xl">
                 Unseal what was written for you in{" "}
-                <span className="italic text-[#542E36]">A Letter For You</span>
+                <span className="italic text-[#DFB7B7]">A Letter For You</span>
               </p>
             </div>
             <Link
               href="/letter"
-              className="group inline-flex items-center gap-2.5 border-b border-[#542E36]/40 pb-1.5 text-xs font-medium tracking-[0.24em] text-[#542E36] uppercase transition hover:border-[#542E36]"
+              className="group inline-flex items-center gap-2.5 border-b border-[#DFB7B7]/55 pb-1.5 text-xs font-medium tracking-[0.24em] text-[#F8F5F0] uppercase transition hover:border-[#F8F5F0]"
             >
               <span>Open The Letter</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#DFB7B7] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </SectionReveal>

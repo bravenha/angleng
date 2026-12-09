@@ -157,13 +157,13 @@ export function MusicPlayerProvider({
           <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
             <motion.div
               layout
-              className="overflow-hidden rounded-2xl border border-[#542E36]/15 bg-[#F8F5F0]/92 shadow-[0_12px_40px_rgba(41,38,38,0.14)] backdrop-blur-md"
+              className="overflow-hidden rounded-2xl border border-[#F8F5F0]/18 bg-[#2E151B]/92 text-[#F8F5F0] shadow-[0_14px_42px_rgba(16,6,9,0.45)] backdrop-blur-md"
             >
               <div className="flex items-center gap-3 px-3.5 py-2.5">
                 <button
                   type="button"
                   onClick={togglePlay}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#542E36] text-[#F8F5F0] transition hover:bg-[#3D1F26]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F8F5F0] text-[#542E36] transition hover:bg-[#E9E0D5]"
                   aria-label={isPlaying ? "Pause music" : "Play music"}
                 >
                   {isPlaying ? (
@@ -174,11 +174,11 @@ export function MusicPlayerProvider({
                 </button>
 
                 <div className="min-w-0 max-w-[140px] sm:max-w-[180px]">
-                  <p className="truncate text-xs font-medium text-[#292626]">
+                  <p className="truncate text-xs font-medium text-[#F8F5F0]">
                     {currentTrack.title}
                   </p>
-                  <p className="flex items-center gap-1 truncate text-[11px] text-[#6E6562]">
-                    <Music2 className="h-3 w-3 text-[#C99B9B]" />
+                  <p className="flex items-center gap-1 truncate text-[11px] text-[#E9E0D5]/75">
+                    <Music2 className="h-3 w-3 text-[#DFB7B7]" />
                     <span>
                       {currentTrack.artist || (isPlaying ? "Now Playing" : "Soundtrack")}
                     </span>
@@ -188,7 +188,7 @@ export function MusicPlayerProvider({
                 <button
                   type="button"
                   onClick={() => setExpanded((v) => !v)}
-                  className="rounded-full p-1.5 text-[#6E6562] transition hover:bg-[#E9E0D5]/70 hover:text-[#292626]"
+                  className="rounded-full p-1.5 text-[#E9E0D5]/75 transition hover:bg-white/10 hover:text-[#F8F5F0]"
                   aria-label={expanded ? "Collapse player" : "Expand player"}
                 >
                   {expanded ? (
@@ -206,11 +206,11 @@ export function MusicPlayerProvider({
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.22 }}
-                    className="border-t border-[#542E36]/10 px-4 pt-3 pb-3.5"
+                    className="border-t border-[#F8F5F0]/12 px-4 pt-3 pb-3.5"
                   >
                     {/* Progress scrubber */}
                     <div className="flex items-center gap-2">
-                      <span className="w-8 text-[10px] text-[#6E6562] tabular-nums">
+                      <span className="w-8 text-[10px] text-[#E9E0D5]/75 tabular-nums">
                         {formatDuration(currentTime)}
                       </span>
                       <input
@@ -220,10 +220,10 @@ export function MusicPlayerProvider({
                         step={0.5}
                         value={currentTime}
                         onChange={(e) => handleSeek(Number(e.target.value))}
-                        className="h-1 flex-1 cursor-pointer accent-[#542E36]"
+                        className="h-1 flex-1 cursor-pointer accent-[#DFB7B7]"
                         aria-label="Track progress"
                       />
-                      <span className="w-8 text-right text-[10px] text-[#6E6562] tabular-nums">
+                      <span className="w-8 text-right text-[10px] text-[#E9E0D5]/75 tabular-nums">
                         {formatDuration(duration)}
                       </span>
                     </div>
@@ -236,7 +236,7 @@ export function MusicPlayerProvider({
                             <button
                               type="button"
                               onClick={() => handleTrackChange(currentIndex - 1)}
-                              className="rounded-full p-1.5 text-[#542E36] hover:bg-[#E9E0D5]/70"
+                              className="rounded-full p-1.5 text-[#F8F5F0] hover:bg-white/10"
                               aria-label="Previous track"
                             >
                               <SkipBack className="h-3.5 w-3.5" />
@@ -244,7 +244,7 @@ export function MusicPlayerProvider({
                             <button
                               type="button"
                               onClick={() => handleTrackChange(currentIndex + 1)}
-                              className="rounded-full p-1.5 text-[#542E36] hover:bg-[#E9E0D5]/70"
+                              className="rounded-full p-1.5 text-[#F8F5F0] hover:bg-white/10"
                               aria-label="Next track"
                             >
                               <SkipForward className="h-3.5 w-3.5" />
@@ -257,7 +257,7 @@ export function MusicPlayerProvider({
                         <button
                           type="button"
                           onClick={() => setIsMuted((m) => !m)}
-                          className="text-[#6E6562] hover:text-[#292626]"
+                          className="text-[#E9E0D5]/75 hover:text-[#F8F5F0]"
                           aria-label={isMuted ? "Unmute" : "Mute"}
                         >
                           {isMuted || volume === 0 ? (
@@ -277,7 +277,7 @@ export function MusicPlayerProvider({
                             setVolume(val);
                             if (val > 0 && isMuted) setIsMuted(false);
                           }}
-                          className="h-1 w-20 cursor-pointer accent-[#C99B9B]"
+                          className="h-1 w-20 cursor-pointer accent-[#DFB7B7]"
                           aria-label="Volume"
                         />
                       </div>

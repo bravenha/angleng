@@ -18,9 +18,9 @@ interface SharedStoryBackgroundProps {
 }
 
 /**
- * Shared cinematic editorial canvas anchored to the Story aesthetic:
- * layered warm cream-to-linen gradient, subtle scroll-driven radial glow washes,
- * archival film grain, soft edge vignette, and quiet architectural hairline rules.
+ * Shared Deep Burgundy velvet canvas matching the "Our Numbers" & Opening Curtain aesthetic:
+ * layered burgundy gradient (#542E36 / #46242C / #3A1D24), subtle rose & champagne radial glows
+ * with gentle scroll parallax, archival film grain, soft vignette, and delicate ivory hairlines.
  */
 export function SharedStoryBackground({
   children,
@@ -35,89 +35,125 @@ export function SharedStoryBackground({
     offset: ["start start", "end end"],
   });
 
-  const topGlowY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 120]);
-  const midGlowY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : -110]);
-  const lowGlowY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 90]);
+  const topGlowY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, prefersReduced ? 0 : 120]
+  );
+  const midGlowY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, prefersReduced ? 0 : -110]
+  );
+  const lowGlowY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, prefersReduced ? 0 : 90]
+  );
 
   return (
     <div
       ref={containerRef}
-      className={cn("relative isolate min-h-screen overflow-x-clip", className)}
+      className={cn(
+        "relative isolate min-h-screen overflow-x-clip text-[#F8F5F0]",
+        className
+      )}
       style={{
         background:
-          "linear-gradient(180deg, #F8F5F0 0%, #F4EDE4 28%, #F8F5F0 58%, #F2EAE0 84%, #F8F5F0 100%)",
+          "linear-gradient(180deg, #542E36 0%, #48262E 28%, #522D35 58%, #422229 84%, #4E2A32 100%)",
       }}
     >
-      {/* Fixed / Sticky Atmospheric Backdrop Layers */}
+      {/* Atmospheric Backdrop Layers */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         aria-hidden="true"
       >
-        {/* Top atmospheric burgundy-rose halo echoing Opening Curtain warmth */}
+        {/* Top warm dusty-rose studio glow (echoing Photo 2's Our Numbers radial glow) */}
         <motion.div
           style={{ y: topGlowY }}
           className={cn(
-            "absolute -top-44 left-1/2 h-[640px] w-[980px] -translate-x-1/2 rounded-full blur-[120px] will-change-transform",
-            variant === "journey" && "bg-[radial-gradient(circle,rgba(201,155,155,0.26)_0%,rgba(84,46,54,0.09)_48%,transparent_72%)]",
-            variant === "gallery" && "bg-[radial-gradient(circle,rgba(233,224,213,0.75)_0%,rgba(201,155,155,0.22)_46%,transparent_72%)]",
-            variant === "moments" && "bg-[radial-gradient(circle,rgba(84,46,54,0.14)_0%,rgba(201,155,155,0.24)_45%,transparent_72%)]",
-            variant === "story" && "bg-[radial-gradient(circle,rgba(201,155,155,0.22)_0%,rgba(84,46,54,0.07)_50%,transparent_72%)]"
+            "absolute -top-36 left-1/2 h-[640px] w-[1040px] -translate-x-1/2 rounded-full blur-[110px] will-change-transform",
+            variant === "story" &&
+              "bg-[radial-gradient(circle,rgba(201,155,155,0.34)_0%,rgba(233,224,213,0.1)_42%,transparent_72%)]",
+            variant === "journey" &&
+              "bg-[radial-gradient(circle,rgba(201,155,155,0.30)_0%,rgba(145,84,96,0.22)_46%,transparent_72%)]",
+            variant === "gallery" &&
+              "bg-[radial-gradient(circle,rgba(233,224,213,0.18)_0%,rgba(201,155,155,0.24)_45%,transparent_72%)]",
+            variant === "moments" &&
+              "bg-[radial-gradient(circle,rgba(201,155,155,0.32)_0%,rgba(120,62,74,0.24)_48%,transparent_74%)]"
           )}
         />
 
-        {/* Mid-page organic rose & warm linen light drift */}
+        {/* Upper-left subtle rose lamp glow matching Photo 2's soft radial bloom */}
+        <div
+          className="absolute top-0 left-0 h-[560px] w-[560px] opacity-40"
+          style={{
+            background:
+              "radial-gradient(circle at 20% 22%, rgba(201,155,155,0.42), transparent 58%)",
+          }}
+        />
+
+        {/* Mid-page organic rose & champagne light drift */}
         <motion.div
           style={{ y: midGlowY }}
-          className="absolute top-[34%] -left-48 hidden h-[580px] w-[580px] rounded-full bg-[radial-gradient(circle,rgba(201,155,155,0.18)_0%,rgba(233,224,213,0.28)_50%,transparent_72%)] blur-[100px] will-change-transform md:block"
+          className="absolute top-[34%] -left-48 hidden h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(201,155,155,0.22)_0%,rgba(233,224,213,0.08)_48%,transparent_72%)] blur-[110px] will-change-transform md:block"
         />
 
         <motion.div
           style={{ y: lowGlowY }}
-          className="absolute top-[58%] -right-44 hidden h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(84,46,54,0.1)_0%,rgba(201,155,155,0.16)_48%,transparent_72%)] blur-[110px] will-change-transform md:block"
+          className="absolute top-[58%] -right-44 hidden h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(233,224,213,0.14)_0%,rgba(201,155,155,0.2)_48%,transparent_72%)] blur-[120px] will-change-transform md:block"
         />
 
-        {/* Bottom warm champagne light before footer */}
-        <div className="absolute right-0 bottom-0 left-0 h-[420px] bg-[radial-gradient(ellipse_70%_70%_at_50%_100%,rgba(201,155,155,0.18)_0%,rgba(233,224,213,0.32)_45%,transparent_78%)]" />
+        {/* Bottom subtle rose shimmer */}
+        <div className="absolute right-0 bottom-0 left-0 h-[420px] bg-[radial-gradient(ellipse_70%_70%_at_50%_100%,rgba(201,155,155,0.2)_0%,rgba(43,20,25,0.35)_52%,transparent_80%)]" />
 
-        {/* Subtle fine botanical/archival geometric line ornament top-right & top-left */}
+        {/* Subtle fine geometric editorial line ornaments */}
         <svg
-          className="absolute top-20 right-6 hidden h-64 w-64 text-[#542E36]/[0.07] lg:block"
+          className="absolute top-20 right-6 hidden h-64 w-64 text-[#F8F5F0]/[0.07] lg:block"
           viewBox="0 0 240 240"
           fill="none"
         >
           <circle cx="165" cy="75" r="95" stroke="currentColor" strokeWidth="0.75" />
-          <circle cx="165" cy="75" r="64" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 6" />
+          <circle
+            cx="165"
+            cy="75"
+            r="64"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeDasharray="3 6"
+          />
           <path d="M40 200 C95 145, 130 120, 220 35" stroke="currentColor" strokeWidth="0.75" />
         </svg>
 
         <svg
-          className="absolute top-[46%] left-4 hidden h-72 w-72 text-[#542E36]/[0.06] lg:block"
+          className="absolute top-[46%] left-4 hidden h-72 w-72 text-[#F8F5F0]/[0.06] lg:block"
           viewBox="0 0 260 260"
           fill="none"
         >
           <path d="M20 130 A110 110 0 0 1 240 130" stroke="currentColor" strokeWidth="0.75" />
-          <path d="M48 130 A82 82 0 0 1 212 130" stroke="currentColor" strokeWidth="0.6" strokeDasharray="2 5" />
+          <path
+            d="M48 130 A82 82 0 0 1 212 130"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeDasharray="2 5"
+          />
           <line x1="130" y1="12" x2="130" y2="248" stroke="currentColor" strokeWidth="0.6" />
         </svg>
 
-        {/* Quiet architectural margin hairlines (desktop editorial spread frame) */}
-        <div className="mx-auto hidden h-full max-w-[1380px] border-x border-[#542E36]/[0.06] xl:block" />
-
-        {/* Subtle paper dot texture */}
-        <div
-          className="absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(84, 46, 54, 0.032) 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
-        />
+        {/* Quiet architectural margin hairlines */}
+        <div className="mx-auto hidden h-full max-w-[1380px] border-x border-[#F8F5F0]/[0.06] xl:block" />
 
         {/* Archival film grain overlay */}
-        <div className="story-film-grain absolute inset-0 opacity-[0.035] mix-blend-multiply" />
+        <div className="story-film-grain absolute inset-0 opacity-[0.045] mix-blend-overlay" />
 
-        {/* Soft edge vignette */}
-        <div className="story-vignette absolute inset-0" />
+        {/* Soft dark velvet edge vignette */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 52%, rgba(28, 12, 16, 0.36) 100%)",
+          }}
+        />
       </div>
 
       {children}

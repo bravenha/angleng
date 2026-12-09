@@ -125,7 +125,7 @@ export function OurNumbers({
   if (items.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden bg-[#542E36] py-24 text-[#F8F5F0] sm:py-32">
+    <section className="relative overflow-hidden border-y border-[#F8F5F0]/12 bg-[#43222A]/85 py-24 text-[#F8F5F0] sm:py-32">
       <div
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{

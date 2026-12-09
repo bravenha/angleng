@@ -45,7 +45,12 @@ function SceneMediaVisual({
   parallaxStrength?: number;
 }) {
   return (
-    <div className={cn("relative w-full overflow-hidden bg-[#3D1F26]/15", aspectClass)}>
+    <div
+      className={cn(
+        "relative w-full overflow-hidden bg-[#2E151B]",
+        aspectClass
+      )}
+    >
       {memory.cover_url ? (
         memory.cover_media_type === "video" ? (
           <div className="relative h-full w-full bg-[#241115]">
@@ -71,9 +76,9 @@ function SceneMediaVisual({
           />
         )
       ) : (
-        <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#EDE4D8] via-[#F6F0E8] to-[#DFC8C3]/55 p-8 text-center">
-          <div className="pointer-events-none absolute inset-4 border border-[#542E36]/12" />
-          <span className="font-serif text-3xl italic text-[#542E36]/45 sm:text-4xl">
+        <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#5B323B] via-[#45232B] to-[#32171D] p-8 text-center">
+          <div className="pointer-events-none absolute inset-4 border border-[#F8F5F0]/14" />
+          <span className="font-serif text-3xl italic text-[#DFB7B7]/75 sm:text-4xl">
             {memory.category || "Special Moment"}
           </span>
         </div>
@@ -93,7 +98,7 @@ function SupportingStrip({ items }: { items: MediaItem[] }) {
             key={item.id}
             delay={0.14 + idx * 0.1}
             duration={0.85}
-            className="border border-[#542E36]/14 bg-[#EFE8DF] shadow-sm"
+            className="border border-[#F8F5F0]/18 bg-[#3B1E25] shadow-md"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               {preview ? (
@@ -104,10 +109,10 @@ function SupportingStrip({ items }: { items: MediaItem[] }) {
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               ) : (
-                <div className="h-full w-full bg-[#E9E0D5]" />
+                <div className="h-full w-full bg-[#3B1E25]" />
               )}
               {item.media_type === "video" && (
-                <span className="absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#542E36]/80 text-white">
+                <span className="absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#542E36]/85 text-white">
                   <Play className="ml-0.5 h-3 w-3" />
                 </span>
               )}
@@ -136,7 +141,7 @@ function FeaturedCinemaScene({
     <article className="relative">
       <Link
         href={`/memories/${memory.slug}`}
-        className="group relative block overflow-hidden border border-[#542E36]/15 bg-[#2B1419] editorial-print-shadow"
+        className="group relative block overflow-hidden border border-[#F8F5F0]/18 bg-[#2B1419] shadow-[0_26px_64px_-18px_rgba(16,6,9,0.58)]"
       >
         <ImageReveal duration={1.1} className="relative">
           <SceneMediaVisual
@@ -148,11 +153,11 @@ function FeaturedCinemaScene({
 
         {/* Soft cinematic gradient veil */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#210F13]/92 via-[#2B1419]/35 to-[#210F13]/20" />
-        <div className="pointer-events-none absolute inset-3 border border-[#F8F5F0]/15 sm:inset-5" />
+        <div className="pointer-events-none absolute inset-3 border border-[#F8F5F0]/16 sm:inset-5" />
 
         {/* Top-left editorial scene & oversized date watermark */}
         <div className="absolute top-6 left-6 z-10 sm:top-9 sm:left-9">
-          <p className="text-[10px] font-medium tracking-[0.32em] text-[#C99B9B] uppercase">
+          <p className="text-[10px] font-medium tracking-[0.32em] text-[#DFB7B7] uppercase">
             Scene {sceneNum}
             {memory.category ? ` · ${memory.category}` : ""}
           </p>
@@ -166,16 +171,16 @@ function FeaturedCinemaScene({
         {/* Bottom cinematic narrative stage */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-10 lg:p-12">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-4 text-[11px] tracking-[0.18em] text-[#E9E0D5]/80 uppercase">
+            <div className="flex flex-wrap items-center gap-4 text-[11px] tracking-[0.18em] text-[#E9E0D5]/85 uppercase">
               {memory.memory_date && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-[#C99B9B]" />
+                  <Calendar className="h-3.5 w-3.5 text-[#DFB7B7]" />
                   {formatDate(memory.memory_date)}
                 </span>
               )}
               {memory.location && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#C99B9B]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#DFB7B7]" />
                   {memory.location}
                 </span>
               )}
@@ -196,9 +201,9 @@ function FeaturedCinemaScene({
             )}
 
             <SectionReveal delay={0.32} y={10} duration={0.7}>
-              <span className="mt-6 inline-flex items-center gap-3 border-b border-[#C99B9B]/60 pb-1.5 text-[11px] font-medium tracking-[0.26em] text-[#F8F5F0] uppercase transition group-hover:border-[#F8F5F0]">
+              <span className="mt-6 inline-flex items-center gap-3 border-b border-[#DFB7B7]/65 pb-1.5 text-[11px] font-medium tracking-[0.26em] text-[#F8F5F0] uppercase transition group-hover:border-[#F8F5F0]">
                 <span>Relive This Scene</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#DFB7B7] transition-transform duration-300 group-hover:translate-x-1.5" />
               </span>
             </SectionReveal>
           </div>
@@ -238,13 +243,13 @@ function SplitSpreadScene({
       <div className="relative lg:col-span-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden -translate-x-3 translate-y-3 border border-[#542E36]/12 bg-[#E9E0D5]/50 sm:block"
+          className="pointer-events-none absolute inset-0 hidden -translate-x-3 translate-y-3 border border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.045] sm:block"
         />
         <Link href={`/memories/${memory.slug}`} className="group relative block">
           <ImageReveal
             delay={0.06}
             duration={1.0}
-            className="editorial-print-shadow border border-[#542E36]/14 bg-[#EFE8DF]"
+            className="border border-[#F8F5F0]/18 bg-[#3B1E25] shadow-[0_22px_54px_-16px_rgba(16,6,9,0.52)]"
           >
             <SceneMediaVisual
               memory={memory}
@@ -255,7 +260,7 @@ function SplitSpreadScene({
 
           {/* Layered corner supporting print if memory has > 1 photo */}
           {insetPreview && (
-            <div className="absolute -right-4 -bottom-6 hidden w-36 border-4 border-[#F8F5F0] bg-[#EFE8DF] shadow-xl sm:block md:w-44">
+            <div className="absolute -right-4 -bottom-6 hidden w-36 border-4 border-[#4A262E] bg-[#3B1E25] shadow-2xl ring-1 ring-[#F8F5F0]/25 sm:block md:w-44">
               <ImageReveal delay={0.28} duration={0.9}>
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
@@ -274,12 +279,12 @@ function SplitSpreadScene({
       {/* Sculptural Date & Editorial Narrative (Right 5 cols) */}
       <div className="lg:col-span-5 lg:pl-4">
         <SectionReveal delay={0.05} y={14}>
-          <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.28em] text-[#C99B9B] uppercase">
+          <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.28em] text-[#DFB7B7] uppercase">
             <span>Scene {sceneNum}</span>
             {memory.category && (
               <>
-                <span className="h-px w-6 bg-[#C99B9B]/60" />
-                <span className="text-[#542E36]/80">{memory.category}</span>
+                <span className="h-px w-6 bg-[#DFB7B7]/60" />
+                <span className="text-[#E9E0D5]/80">{memory.category}</span>
               </>
             )}
           </div>
@@ -289,33 +294,33 @@ function SplitSpreadScene({
         {dateParts && (
           <SectionReveal delay={0.12} y={18} className="mt-5">
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-5xl font-light leading-none text-[#542E36] sm:text-6xl">
+              <span className="font-serif text-5xl font-light leading-none text-[#F8F5F0] sm:text-6xl">
                 {dateParts.day}
               </span>
-              <div className="text-xs tracking-[0.22em] text-[#6E6562] uppercase">
+              <div className="text-xs tracking-[0.22em] text-[#E9E0D5]/80 uppercase">
                 <span className="block">{dateParts.month}</span>
-                <span className="block text-[#C99B9B]">{dateParts.year}</span>
+                <span className="block text-[#DFB7B7]">{dateParts.year}</span>
               </div>
             </div>
           </SectionReveal>
         )}
 
         <MaskedTextReveal delay={0.18} duration={0.95} className="mt-5">
-          <h2 className="font-serif text-3xl font-light leading-[1.12] text-[#292626] sm:text-4xl lg:text-5xl">
+          <h2 className="font-serif text-3xl font-light leading-[1.12] text-[#F8F5F0] sm:text-4xl lg:text-5xl">
             <Link
               href={`/memories/${memory.slug}`}
-              className="transition-colors hover:text-[#542E36]"
+              className="transition-colors hover:text-[#DFB7B7]"
             >
               {memory.title}
             </Link>
           </h2>
         </MaskedTextReveal>
 
-        <div className="my-5 h-px w-16 bg-[#C99B9B]/65" />
+        <div className="my-5 h-px w-16 bg-[#DFB7B7]/65" />
 
         {memory.description && (
           <SectionReveal delay={0.26} y={16}>
-            <p className="line-clamp-5 text-sm leading-[1.9] text-[#6E6562] sm:text-base">
+            <p className="line-clamp-5 text-sm leading-[1.9] text-[#E9E0D5]/85 sm:text-base">
               {memory.description}
             </p>
           </SectionReveal>
@@ -323,8 +328,8 @@ function SplitSpreadScene({
 
         {memory.location && (
           <SectionReveal delay={0.32} y={10}>
-            <p className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.14em] text-[#542E36]/75 uppercase">
-              <MapPin className="h-3.5 w-3.5 text-[#C99B9B]" />
+            <p className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.14em] text-[#E9E0D5]/80 uppercase">
+              <MapPin className="h-3.5 w-3.5 text-[#DFB7B7]" />
               {memory.location}
             </p>
           </SectionReveal>
@@ -333,10 +338,10 @@ function SplitSpreadScene({
         <SectionReveal delay={0.38} y={10} className="mt-7">
           <Link
             href={`/memories/${memory.slug}`}
-            className="group inline-flex items-center gap-3 border-b border-[#542E36]/40 pb-1.5 text-xs font-medium tracking-[0.24em] text-[#542E36] uppercase transition hover:border-[#542E36]"
+            className="group inline-flex items-center gap-3 border-b border-[#DFB7B7]/55 pb-1.5 text-xs font-medium tracking-[0.24em] text-[#F8F5F0] uppercase transition hover:border-[#F8F5F0]"
           >
             <span>Read Full Story</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#DFB7B7] transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </SectionReveal>
       </div>
@@ -358,28 +363,28 @@ function ReversedIntimateScene({
   const supporting = getSupportingMedia(memory);
 
   return (
-    <article className="relative overflow-hidden border-y border-[#542E36]/10 bg-[#EFE7DC]/55 px-5 py-12 sm:px-10 sm:py-16">
-      {/* Subtle ambient glow inside the linen band */}
+    <article className="relative overflow-hidden border border-[#F8F5F0]/14 bg-[#F8F5F0]/[0.045] px-5 py-12 backdrop-blur-sm sm:px-10 sm:py-16">
+      {/* Subtle rose ambient glow inside the velvet panel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,155,155,0.24),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,155,155,0.28),transparent_70%)] blur-2xl"
       />
 
       <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Narrative Left (6 cols) */}
         <div className="order-2 lg:order-1 lg:col-span-6">
           <SectionReveal delay={0.05} y={14}>
-            <p className="text-[11px] font-medium tracking-[0.3em] text-[#C99B9B] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.3em] text-[#DFB7B7] uppercase">
               Scene {sceneNum}
               {memory.category ? ` · ${memory.category}` : ""}
             </p>
           </SectionReveal>
 
           <MaskedTextReveal delay={0.14} duration={0.95} className="mt-3">
-            <h2 className="font-serif text-3xl font-light leading-[1.12] text-[#292626] sm:text-4xl lg:text-5xl">
+            <h2 className="font-serif text-3xl font-light leading-[1.12] text-[#F8F5F0] sm:text-4xl lg:text-5xl">
               <Link
                 href={`/memories/${memory.slug}`}
-                className="transition-colors hover:text-[#542E36]"
+                className="transition-colors hover:text-[#DFB7B7]"
               >
                 {memory.title}
               </Link>
@@ -387,27 +392,27 @@ function ReversedIntimateScene({
           </MaskedTextReveal>
 
           <SectionReveal delay={0.22} y={12}>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tracking-[0.16em] text-[#6E6562] uppercase">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tracking-[0.16em] text-[#E9E0D5]/80 uppercase">
               {dateParts && (
-                <span className="inline-flex items-center gap-1.5 text-[#542E36]">
-                  <Calendar className="h-3.5 w-3.5 text-[#C99B9B]" />
+                <span className="inline-flex items-center gap-1.5 text-[#F8F5F0]">
+                  <Calendar className="h-3.5 w-3.5 text-[#DFB7B7]" />
                   {dateParts.month} {dateParts.day}, {dateParts.year}
                 </span>
               )}
               {memory.location && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#C99B9B]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#DFB7B7]" />
                   {memory.location}
                 </span>
               )}
             </div>
           </SectionReveal>
 
-          <div className="my-6 h-px w-20 bg-[#542E36]/25" />
+          <div className="my-6 h-px w-20 bg-[#DFB7B7]/45" />
 
           {memory.description && (
             <SectionReveal delay={0.28} y={16}>
-              <p className="line-clamp-5 text-sm leading-[1.9] text-[#6E6562] sm:text-base">
+              <p className="line-clamp-5 text-sm leading-[1.9] text-[#E9E0D5]/85 sm:text-base">
                 {memory.description}
               </p>
             </SectionReveal>
@@ -420,10 +425,10 @@ function ReversedIntimateScene({
           <SectionReveal delay={0.38} y={10} className="mt-8">
             <Link
               href={`/memories/${memory.slug}`}
-              className="group inline-flex items-center gap-3 border-b border-[#542E36]/40 pb-1.5 text-xs font-medium tracking-[0.24em] text-[#542E36] uppercase transition hover:border-[#542E36]"
+              className="group inline-flex items-center gap-3 border-b border-[#DFB7B7]/55 pb-1.5 text-xs font-medium tracking-[0.24em] text-[#F8F5F0] uppercase transition hover:border-[#F8F5F0]"
             >
               <span>Step Into This Moment</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#DFB7B7] transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </SectionReveal>
         </div>
@@ -432,13 +437,13 @@ function ReversedIntimateScene({
         <div className="relative order-1 lg:order-2 lg:col-span-6">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden translate-x-3 translate-y-3 border border-[#542E36]/14 bg-[#F8F5F0]/80 sm:block"
+            className="pointer-events-none absolute inset-0 hidden translate-x-3 translate-y-3 border border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.05] sm:block"
           />
           <Link href={`/memories/${memory.slug}`} className="group relative block">
             <ImageReveal
               delay={0.08}
               duration={1.0}
-              className="editorial-print-shadow border border-[#542E36]/14 bg-[#EFE8DF]"
+              className="border border-[#F8F5F0]/18 bg-[#3B1E25] shadow-[0_22px_54px_-16px_rgba(16,6,9,0.52)]"
             >
               <SceneMediaVisual
                 memory={memory}
@@ -482,7 +487,7 @@ export function SpecialMomentsClient({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.25, ease: CINEMATIC_EASE }}
-        className="border-y border-[#542E36]/14 bg-[#FBF8F3]/65 px-4 py-4 backdrop-blur-sm"
+        className="border-y border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.045] px-4 py-4 backdrop-blur-sm"
       >
         <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
           <button
@@ -491,15 +496,15 @@ export function SpecialMomentsClient({
             className={cn(
               "relative pb-1.5 text-[11px] font-medium tracking-[0.22em] uppercase transition-colors",
               selectedCategory === "all"
-                ? "text-[#542E36]"
-                : "text-[#6E6562] hover:text-[#292626]"
+                ? "text-[#F8F5F0]"
+                : "text-[#E9E0D5]/70 hover:text-[#F8F5F0]"
             )}
           >
             All Moments
             {selectedCategory === "all" && (
               <motion.span
                 layoutId="moments-cat-underline"
-                className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#542E36]"
+                className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#DFB7B7]"
               />
             )}
           </button>
@@ -514,15 +519,15 @@ export function SpecialMomentsClient({
                 className={cn(
                   "relative pb-1.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-colors",
                   active
-                    ? "text-[#542E36]"
-                    : "text-[#6E6562] hover:text-[#292626]"
+                    ? "text-[#F8F5F0]"
+                    : "text-[#E9E0D5]/70 hover:text-[#F8F5F0]"
                 )}
               >
                 {cat}
                 {active && (
                   <motion.span
                     layoutId="moments-cat-underline"
-                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#542E36]"
+                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#DFB7B7]"
                   />
                 )}
               </button>
@@ -533,13 +538,13 @@ export function SpecialMomentsClient({
 
       {/* Empty State */}
       {filtered.length === 0 ? (
-        <div className="paper-surface relative mt-16 border border-[#542E36]/14 px-8 py-24 text-center">
-          <div className="pointer-events-none absolute inset-3 border border-[#C99B9B]/25" />
-          <Bookmark className="relative mx-auto h-7 w-7 text-[#C99B9B]" />
-          <h3 className="relative mt-5 font-serif text-3xl font-light text-[#292626]">
+        <div className="relative mt-16 border border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.045] px-8 py-24 text-center backdrop-blur-sm">
+          <div className="pointer-events-none absolute inset-3 border border-[#DFB7B7]/25" />
+          <Bookmark className="relative mx-auto h-7 w-7 text-[#DFB7B7]" />
+          <h3 className="relative mt-5 font-serif text-3xl font-light text-[#F8F5F0]">
             Unforgettable Scenes Waiting to Be Framed
           </h3>
-          <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#6E6562]">
+          <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#E9E0D5]/80">
             {memories.length === 0
               ? "Create your first special moment in the Admin Dashboard — each one will unfold here as a cinematic scene."
               : "No moments have been placed in this category yet."}
@@ -548,7 +553,7 @@ export function SpecialMomentsClient({
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className="relative mt-7 border-b border-[#542E36] pb-1 text-xs font-medium tracking-[0.24em] text-[#542E36] uppercase"
+              className="relative mt-7 border-b border-[#DFB7B7] pb-1 text-xs font-medium tracking-[0.24em] text-[#F8F5F0] uppercase"
             >
               Return to All Moments
             </button>
@@ -574,11 +579,11 @@ export function SpecialMomentsClient({
                 {idx < filtered.length - 1 && (
                   <div
                     aria-hidden="true"
-                    className="mt-20 flex items-center justify-center gap-4 opacity-55 sm:mt-28"
+                    className="mt-20 flex items-center justify-center gap-4 opacity-65 sm:mt-28"
                   >
-                    <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#C99B9B]" />
-                    <span className="h-1.5 w-1.5 rotate-45 bg-[#542E36]/60" />
-                    <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#C99B9B]" />
+                    <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#DFB7B7]/65" />
+                    <span className="h-1.5 w-1.5 rotate-45 bg-[#DFB7B7]" />
+                    <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#DFB7B7]/65" />
                   </div>
                 )}
               </div>

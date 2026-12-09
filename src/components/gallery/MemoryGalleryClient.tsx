@@ -141,7 +141,7 @@ export function MemoryGalleryClient({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.25, ease: CINEMATIC_EASE }}
-        className="border-y border-[#542E36]/14 bg-[#FBF8F3]/70 px-4 py-4 backdrop-blur-sm sm:px-6"
+        className="border-y border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.045] px-4 py-4 backdrop-blur-sm sm:px-6"
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Underline Media Type Tabs */}
@@ -162,16 +162,18 @@ export function MemoryGalleryClient({
                   className={cn(
                     "relative inline-flex items-center gap-1.5 pb-1.5 text-[11px] font-medium tracking-[0.22em] uppercase transition-colors",
                     active
-                      ? "text-[#542E36]"
-                      : "text-[#6E6562] hover:text-[#292626]"
+                      ? "text-[#F8F5F0]"
+                      : "text-[#E9E0D5]/70 hover:text-[#F8F5F0]"
                   )}
                 >
-                  {"icon" in tab && <tab.icon className="h-3.5 w-3.5 text-[#C99B9B]" />}
+                  {"icon" in tab && (
+                    <tab.icon className="h-3.5 w-3.5 text-[#DFB7B7]" />
+                  )}
                   <span>{tab.label}</span>
                   {active && (
                     <motion.span
                       layoutId="gallery-type-indicator"
-                      className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#542E36]"
+                      className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#DFB7B7]"
                     />
                   )}
                 </button>
@@ -186,7 +188,7 @@ export function MemoryGalleryClient({
                 value={yearFilter}
                 onChange={(e) => setYearFilter(e.target.value)}
                 aria-label="Filter by year"
-                className="border border-[#542E36]/15 bg-[#F8F5F0]/90 px-3 py-1.5 text-[11px] tracking-[0.14em] text-[#292626] uppercase outline-none transition focus:border-[#542E36]"
+                className="border border-[#F8F5F0]/20 bg-[#3B1E25] px-3 py-1.5 text-[11px] tracking-[0.14em] text-[#F8F5F0] uppercase outline-none transition focus:border-[#DFB7B7]"
               >
                 <option value="all">All Years</option>
                 {availableYears.map((y) => (
@@ -202,7 +204,7 @@ export function MemoryGalleryClient({
                 value={chapterFilter}
                 onChange={(e) => setChapterFilter(e.target.value)}
                 aria-label="Filter by chapter"
-                className="max-w-[185px] border border-[#542E36]/15 bg-[#F8F5F0]/90 px-3 py-1.5 text-[11px] tracking-[0.12em] text-[#292626] uppercase outline-none transition focus:border-[#542E36]"
+                className="max-w-[185px] border border-[#F8F5F0]/20 bg-[#3B1E25] px-3 py-1.5 text-[11px] tracking-[0.12em] text-[#F8F5F0] uppercase outline-none transition focus:border-[#DFB7B7]"
               >
                 <option value="all">All Chapters</option>
                 {chapters.map((ch) => (
@@ -218,7 +220,7 @@ export function MemoryGalleryClient({
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by category"
-                className="max-w-[185px] border border-[#542E36]/15 bg-[#F8F5F0]/90 px-3 py-1.5 text-[11px] tracking-[0.12em] text-[#292626] uppercase outline-none transition focus:border-[#542E36]"
+                className="max-w-[185px] border border-[#F8F5F0]/20 bg-[#3B1E25] px-3 py-1.5 text-[11px] tracking-[0.12em] text-[#F8F5F0] uppercase outline-none transition focus:border-[#DFB7B7]"
               >
                 <option value="all">All Categories</option>
                 {availableCategories.map((cat) => (
@@ -233,22 +235,22 @@ export function MemoryGalleryClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 px-2 py-1.5 text-[11px] tracking-[0.16em] text-[#542E36] uppercase transition hover:opacity-70"
+                className="inline-flex items-center gap-1 px-2 py-1.5 text-[11px] tracking-[0.16em] text-[#DFB7B7] uppercase transition hover:text-[#F8F5F0]"
               >
                 <X className="h-3.5 w-3.5" />
                 Reset
               </button>
             )}
 
-            <div className="ml-auto flex items-center border border-[#542E36]/15 bg-[#F8F5F0]">
+            <div className="ml-auto flex items-center border border-[#F8F5F0]/20 bg-[#3B1E25]">
               <button
                 type="button"
                 onClick={() => setLayout("editorial")}
                 className={cn(
                   "p-2 transition",
                   layout === "editorial"
-                    ? "bg-[#542E36] text-[#F8F5F0]"
-                    : "text-[#6E6562] hover:text-[#292626]"
+                    ? "bg-[#F8F5F0] text-[#3D1F26]"
+                    : "text-[#E9E0D5]/75 hover:text-[#F8F5F0]"
                 )}
                 title="Asymmetric Editorial Portfolio"
                 aria-label="Editorial layout"
@@ -261,8 +263,8 @@ export function MemoryGalleryClient({
                 className={cn(
                   "p-2 transition",
                   layout === "masonry"
-                    ? "bg-[#542E36] text-[#F8F5F0]"
-                    : "text-[#6E6562] hover:text-[#292626]"
+                    ? "bg-[#F8F5F0] text-[#3D1F26]"
+                    : "text-[#E9E0D5]/75 hover:text-[#F8F5F0]"
                 )}
                 title="Masonry Scrapbook"
                 aria-label="Masonry layout"
@@ -276,7 +278,7 @@ export function MemoryGalleryClient({
 
       {/* Subtle Archive Index Readout */}
       {filtered.length > 0 && (
-        <div className="mt-6 flex items-center justify-between text-[11px] tracking-[0.22em] text-[#6E6562] uppercase">
+        <div className="mt-6 flex items-center justify-between text-[11px] tracking-[0.22em] text-[#E9E0D5]/70 uppercase">
           <span>
             Showing {filtered.length}{" "}
             {filtered.length === 1 ? "Frame" : "Frames"}
@@ -289,15 +291,15 @@ export function MemoryGalleryClient({
 
       {/* Empty State */}
       {filtered.length === 0 ? (
-        <div className="paper-surface relative mt-14 border border-[#542E36]/14 px-8 py-24 text-center">
-          <div className="pointer-events-none absolute inset-3 border border-[#C99B9B]/25" />
-          <Camera className="relative mx-auto h-7 w-7 text-[#C99B9B]" />
-          <h3 className="relative mt-5 font-serif text-3xl font-light text-[#292626]">
+        <div className="relative mt-14 border border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.045] px-8 py-24 text-center backdrop-blur-sm">
+          <div className="pointer-events-none absolute inset-3 border border-[#DFB7B7]/25" />
+          <Camera className="relative mx-auto h-7 w-7 text-[#DFB7B7]" />
+          <h3 className="relative mt-5 font-serif text-3xl font-light text-[#F8F5F0]">
             {media.length === 0
               ? "The Archive Awaits Its First Frames"
               : "No Frames Match This Selection"}
           </h3>
-          <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#6E6562]">
+          <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#E9E0D5]/80">
             {media.length === 0
               ? "Upload photographs and videos in the Admin Dashboard and they will compose themselves into this editorial album automatically."
               : "Clear one of your active filters to return to the complete collection."}
@@ -306,7 +308,7 @@ export function MemoryGalleryClient({
             <button
               type="button"
               onClick={resetFilters}
-              className="relative mt-7 border-b border-[#542E36] pb-1 text-xs font-medium tracking-[0.24em] text-[#542E36] uppercase transition hover:opacity-70"
+              className="relative mt-7 border-b border-[#DFB7B7] pb-1 text-xs font-medium tracking-[0.24em] text-[#F8F5F0] uppercase transition hover:opacity-80"
             >
               Show Complete Archive
             </button>
@@ -325,11 +327,11 @@ export function MemoryGalleryClient({
                 key={item.id}
                 className={cn("group relative", slot.wrapperClass)}
               >
-                {/* Offset archival linen mat behind frame */}
+                {/* Offset translucent archival mat behind frame */}
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute inset-0 hidden border border-[#542E36]/10 bg-[#E9E0D5]/45 transition-transform duration-700 sm:block",
+                    "pointer-events-none absolute inset-0 hidden border border-[#F8F5F0]/14 bg-[#F8F5F0]/[0.04] transition-transform duration-700 sm:block",
                     slot.matOffset
                   )}
                 />
@@ -337,7 +339,7 @@ export function MemoryGalleryClient({
                 <ImageReveal
                   delay={staggerDelay}
                   duration={0.95}
-                  className="editorial-print-shadow relative border border-[#542E36]/14 bg-[#EFE8DF]"
+                  className="relative border border-[#F8F5F0]/18 bg-[#3B1E25] shadow-[0_22px_54px_-16px_rgba(16,6,9,0.52)]"
                 >
                   <button
                     type="button"
@@ -346,7 +348,7 @@ export function MemoryGalleryClient({
                   >
                     <div
                       className={cn(
-                        "relative w-full overflow-hidden bg-[#292626]/10",
+                        "relative w-full overflow-hidden bg-[#2B1419]",
                         slot.aspectClass
                       )}
                     >
@@ -373,7 +375,7 @@ export function MemoryGalleryClient({
                               <Play className="ml-0.5 h-5 w-5" />
                             </span>
                           </div>
-                          <span className="absolute top-3.5 right-3.5 border border-[#F8F5F0]/30 bg-[#292626]/60 px-2.5 py-1 text-[9px] tracking-[0.24em] text-[#F8F5F0] uppercase backdrop-blur-sm">
+                          <span className="absolute top-3.5 right-3.5 border border-[#F8F5F0]/30 bg-[#292626]/65 px-2.5 py-1 text-[9px] tracking-[0.24em] text-[#F8F5F0] uppercase backdrop-blur-sm">
                             Film
                           </span>
                         </>
@@ -396,8 +398,8 @@ export function MemoryGalleryClient({
                       ) : null}
 
                       {/* Smooth editorial hover overlay revealing caption & date */}
-                      <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#241115]/80 via-[#241115]/15 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                        <span className="text-[10px] tracking-[0.28em] text-[#C99B9B] uppercase">
+                      <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#210F13]/85 via-[#210F13]/20 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                        <span className="text-[10px] tracking-[0.28em] text-[#DFB7B7] uppercase">
                           No. {frameNum}
                           {item.taken_at
                             ? ` · ${formatShortDate(item.taken_at)}`
@@ -409,8 +411,8 @@ export function MemoryGalleryClient({
                           </p>
                         )}
                         {item.location && (
-                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#E9E0D5]/80">
-                            <MapPin className="h-3 w-3 text-[#C99B9B]" />
+                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#E9E0D5]/85">
+                            <MapPin className="h-3 w-3 text-[#DFB7B7]" />
                             {item.location}
                           </span>
                         )}
@@ -420,13 +422,13 @@ export function MemoryGalleryClient({
                 </ImageReveal>
 
                 {/* Quiet editorial print caption strip underneath */}
-                <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-b border-[#542E36]/10 pb-2.5">
+                <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-b border-[#F8F5F0]/14 pb-2.5">
                   <div className="min-w-0">
-                    <p className="truncate font-serif text-lg text-[#292626] sm:text-xl">
+                    <p className="truncate font-serif text-lg text-[#F8F5F0] sm:text-xl">
                       {item.caption || item.chapter?.title || `Frame ${frameNum}`}
                     </p>
                     {(item.location || item.category) && (
-                      <p className="mt-0.5 truncate text-[11px] text-[#6E6562]">
+                      <p className="mt-0.5 truncate text-[11px] text-[#E9E0D5]/70">
                         {[item.location, item.category]
                           .filter(Boolean)
                           .join(" · ")}
@@ -434,11 +436,11 @@ export function MemoryGalleryClient({
                     )}
                   </div>
                   <div className="shrink-0 text-right">
-                    <span className="block font-serif text-xs italic text-[#C99B9B]">
+                    <span className="block font-serif text-xs italic text-[#DFB7B7]">
                       {frameNum}
                     </span>
                     {item.taken_at && (
-                      <span className="block text-[10px] tracking-[0.14em] text-[#6E6562] uppercase">
+                      <span className="block text-[10px] tracking-[0.14em] text-[#E9E0D5]/65 uppercase">
                         {formatShortDate(item.taken_at)}
                       </span>
                     )}
@@ -454,14 +456,11 @@ export function MemoryGalleryClient({
           {filtered.map((item, idx) => {
             const frameNum = String(idx + 1).padStart(2, "0");
             return (
-              <figure
-                key={item.id}
-                className="group break-inside-avoid"
-              >
+              <figure key={item.id} className="group break-inside-avoid">
                 <ImageReveal
                   delay={(idx % 3) * 0.07}
                   duration={0.85}
-                  className="editorial-print-shadow border border-[#542E36]/14 bg-[#FBF8F3]"
+                  className="border border-[#F8F5F0]/18 bg-[#3B1E25] shadow-[0_20px_48px_-16px_rgba(16,6,9,0.5)]"
                 >
                   <button
                     type="button"
@@ -469,7 +468,7 @@ export function MemoryGalleryClient({
                     className="relative block w-full cursor-pointer text-left"
                   >
                     {item.media_type === "video" ? (
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#292626]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#241115]">
                         {item.thumbnail_url ? (
                           <img
                             src={item.thumbnail_url}
@@ -493,7 +492,7 @@ export function MemoryGalleryClient({
                         </div>
                       </div>
                     ) : (
-                      <div className="relative w-full overflow-hidden bg-[#E9E0D5]">
+                      <div className="relative w-full overflow-hidden bg-[#2B1419]">
                         {item.signed_url && (
                           <img
                             src={item.signed_url}
@@ -506,7 +505,7 @@ export function MemoryGalleryClient({
                     )}
 
                     {/* Subtle bottom hover veil */}
-                    <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-[#241115]/75 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-[#241115]/80 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                       <span className="text-[10px] tracking-[0.24em] text-[#E9E0D5] uppercase">
                         View Frame {frameNum} &rarr;
                       </span>
@@ -516,11 +515,11 @@ export function MemoryGalleryClient({
 
                 {(item.caption || item.taken_at || item.location) && (
                   <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 px-0.5">
-                    <p className="font-serif text-base leading-snug text-[#292626]">
+                    <p className="font-serif text-base leading-snug text-[#F8F5F0]">
                       {item.caption || item.location}
                     </p>
                     {item.taken_at && (
-                      <span className="shrink-0 text-[10px] tracking-[0.14em] text-[#6E6562] uppercase">
+                      <span className="shrink-0 text-[10px] tracking-[0.14em] text-[#E9E0D5]/65 uppercase">
                         {formatShortDate(item.taken_at)}
                       </span>
                     )}

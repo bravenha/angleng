@@ -47,12 +47,12 @@ export function LoveLetterExperience({ letters }: { letters: LoveLetter[] }) {
 
   if (!activeLetter) {
     return (
-      <div className="mx-auto max-w-2xl rounded-3xl border border-dashed border-[#542E36]/20 bg-[#FBF8F3] px-8 py-20 text-center">
-        <Feather className="mx-auto h-8 w-8 text-[#C99B9B]" />
-        <h2 className="mt-4 font-serif text-3xl text-[#292626]">
+      <div className="mx-auto max-w-2xl border border-[#F8F5F0]/15 bg-[#F8F5F0]/[0.05] px-8 py-20 text-center backdrop-blur-sm">
+        <Feather className="mx-auto h-8 w-8 text-[#DFB7B7]" />
+        <h2 className="mt-4 font-serif text-3xl font-light text-[#F8F5F0]">
           A Letter Is Being Written
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#6E6562]">
+        <p className="mt-3 text-sm leading-relaxed text-[#E9E0D5]/80">
           Write and publish your personal love letter from the Admin Dashboard
           and it will arrive here inside a wax-sealed envelope.
         </p>
@@ -65,7 +65,7 @@ export function LoveLetterExperience({ letters }: { letters: LoveLetter[] }) {
   return (
     <div className="mx-auto max-w-3xl">
       {letters.length > 1 && (
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
           {letters.map((letter, idx) => (
             <button
               key={letter.id}
@@ -76,8 +76,8 @@ export function LoveLetterExperience({ letters }: { letters: LoveLetter[] }) {
               }}
               className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-wider transition ${
                 idx === selectedIndex
-                  ? "bg-[#542E36] text-[#F8F5F0]"
-                  : "border border-[#542E36]/20 bg-white/70 text-[#542E36] hover:border-[#542E36]"
+                  ? "bg-[#F8F5F0] text-[#3D1F26]"
+                  : "border border-[#F8F5F0]/25 bg-[#F8F5F0]/10 text-[#F8F5F0] hover:bg-[#F8F5F0]/20"
               }`}
             >
               {letter.title}
