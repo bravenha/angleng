@@ -10,7 +10,7 @@ SELECT
   'demo-first-coffee-together',
   'Our Very First Coffee',
   'A quiet afternoon where hours passed like minutes and the beginning of everything quietly took shape.',
-  '2022-06-14',
+  '2023-06-14',
   'Jakarta',
   'First Date',
   true,

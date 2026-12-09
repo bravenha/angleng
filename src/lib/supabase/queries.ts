@@ -24,7 +24,7 @@ export const DEFAULT_GENERAL: GeneralSettings = {
   tagline: "Four Years, Countless Memories, One Beautiful Story.",
   partner_one: "Braven",
   partner_two: "Sani",
-  anniversary_date: "2022-06-14",
+  anniversary_date: "2023-06-14",
   duration_label: "4 Years",
   seo_description:
     "A little place where our memories live forever — celebrating 4 years of Braven & Sani.",
