@@ -338,6 +338,10 @@ export function ScrollTimeline({
     restDelta: 0.001,
   });
 
+  const prefersReduced = useReducedMotion();
+  const heartTop = useTransform(smoothScaleY, (v) => `${Math.min(100, Math.max(0, v * 100))}%`);
+  const heartOpacity = useTransform(smoothScaleY, [0, 0.02, 0.98, 1], [0.85, 1, 1, 0.9]);
+
   useEffect(() => {
     if (!showRail || chapters.length === 0) return;
     const nodes = document.querySelectorAll<HTMLElement>("[data-chapter-index]");
@@ -459,6 +463,43 @@ export function ScrollTimeline({
           className="absolute top-0 bottom-0 left-[19.5px] w-[2px] origin-top bg-gradient-to-b from-[#DFB7B7] via-[#F8F5F0] to-[#DFB7B7] shadow-[0_0_14px_rgba(248,245,240,0.45)] md:left-1/2 md:-translate-x-1/2"
           aria-hidden="true"
         />
+
+        {/* Elegant scroll-following heart emblem riding the glowing tip of the timeline */}
+        <motion.div
+          style={{ top: heartTop, opacity: heartOpacity }}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-5 z-20 -translate-x-1/2 -translate-y-1/2 md:left-1/2"
+        >
+          <motion.div
+            animate={
+              prefersReduced
+                ? undefined
+                : {
+                    scale: [1, 1.1, 1],
+                  }
+            }
+            transition={{
+              duration: 2.6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#F8F5F0]/70 bg-[#4A262E] shadow-[0_0_22px_rgba(223,183,183,0.75),0_0_8px_rgba(248,245,240,0.55)]"
+          >
+            {/* Soft outer halo ring */}
+            <span className="absolute -inset-1.5 rounded-full border border-[#DFB7B7]/35" />
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5 text-[#F8F5F0] drop-shadow-[0_0_6px_rgba(248,245,240,0.7)]"
+              fill="currentColor"
+              stroke="#DFB7B7"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 20.4c-.3 0-.6-.1-.8-.3C6.2 15.8 3 12.8 3 8.9 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.1C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.9c0 3.9-3.2 6.9-8.2 11.2-.2.2-.5.3-.8.3Z" />
+            </svg>
+          </motion.div>
+        </motion.div>
 
         {/* Top & Bottom subtle spine finials */}
         <div
